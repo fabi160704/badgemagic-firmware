@@ -24,3 +24,22 @@ void fb_displays(char *s, int len, int col, int row, uint16_t *fb)
 		s++;
 	}
 }
+
+#ifdef __riscv // not in the simulator
+/* The C library's _sbrk() has no limit: the heap would grow into the stack and
+ * crash the badge. Stop in time, so that malloc() returns NULL instead. */
+#define STACK_RESERVE (2048)
+
+void *_sbrk(int incr)
+{
+	extern char end[], _eusrstack[];
+	static char *brk = end;
+
+	if (brk + incr > _eusrstack - STACK_RESERVE)
+		return (void *)-1;
+
+	char *prev = brk;
+	brk += incr;
+	return prev;
+}
+#endif

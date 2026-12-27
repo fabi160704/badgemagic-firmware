@@ -119,11 +119,7 @@ static const pindesc_t led_pins[LED_PINCOUNT] = {
 	PINDESC(B, 4),  // Q
 	PINDESC(B, 2),  // R
 	PINDESC(B, 1),  // S
-#ifdef HARDWARE_REV3
-	PINDESC(B, 6), // T
-#else
-	PINDESC(B, 23), // T
-#endif
+	PINDESC(B, 6), // T, PB23 is the RESET pin of the B1144C (#186)
 	PINDESC(B, 21), // U
 	PINDESC(B, 20), // V
 	PINDESC(B, 19), // W
